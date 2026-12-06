@@ -105,7 +105,8 @@ and the backward pass a further 0.4%. There is no point-level GT in the sample, 
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2025/repos/hku-mars__LAMM
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/hku-mars__LAMM.git
+cd hku-mars__LAMM
 python3 docker/fetch_test_data.py ./lamm_data --step 4        # ~1.99 GB via range requests; --step 1 = full 7.5 GB set
 docker build --progress=plain -t osrr/hku-mars__lamm:demo .
 docker run --rm --name osrr_lamm -e ROS_DOMAIN_ID=215 -v $PWD/lamm_data/test_data:/data osrr/hku-mars__lamm:demo
