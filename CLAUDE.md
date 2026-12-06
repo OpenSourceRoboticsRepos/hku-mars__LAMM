@@ -55,3 +55,10 @@ docker build --progress=plain -t osrr/hku-mars__lamm:demo .
 docker run --rm --name osrr_lamm -e ROS_DOMAIN_ID=215 -v $PWD/lamm_data/test_data:/data osrr/hku-mars__lamm:demo
 ```
 The demo writes into the mounted data dir (`pose_correct/`, `M-Detector/once_save|twice_save`).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/hku-mars__lamm:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/hku-mars__lamm:demo osrr/hku-mars__lamm:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
