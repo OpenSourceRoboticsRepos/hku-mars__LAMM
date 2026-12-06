@@ -10,17 +10,17 @@ ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/eval_merge.py, docker/fetch_test_data.py, docker/demo_merge.launch, docker/demo_mdet.launch
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
-data: downloaded subset of authors' test_data.zip (Google Drive, 10.5 GB) via HTTP range requests: every 4th scan of 3 KITTI00 sessions + 500-scan HeLiPR sample, 1.99 GB compressed / 4.4 GB on disk
+gpu_required: "no"
+data: "downloaded subset of authors' test_data.zip (Google Drive, 10.5 GB) via HTTP range requests: every 4th scan of 3 KITTI00 sessions + 500-scan HeLiPR sample, 1.99 GB compressed / 4.4 GB on disk"
 demo: rgb_multi_mapping merges 3 KITTI00 sessions (BTC loop detection + loop filter + GTSAM), ATE vs KITTI00 GT; then bidirectional M-detector on HeLiPR sample
 run_command: python3 docker/fetch_test_data.py ./lamm_data --step 4 && docker build --progress=plain -t osrr/hku-mars__lamm:demo . && docker run --rm --name osrr_lamm -e ROS_DOMAIN_ID=215 -v $PWD/lamm_data/test_data:/data osrr/hku-mars__lamm:demo
 result: success
-result_detail: KITTI00 3 sessions (1136 scans, 1/4 rate): 196 inter-session loop constraints, merged ATE 2.038 m vs paper 2.040 m (unmerged 255.5 m; authors' own full-rate output 2.695 m); M-detector 500 HeLiPR scans filtered (9.08M -> 8.92M -> 8.88M static points)
+result_detail: "KITTI00 3 sessions (1136 scans, 1/4 rate): 196 inter-session loop constraints, merged ATE 2.038 m vs paper 2.040 m (unmerged 255.5 m; authors' own full-rate output 2.695 m); M-detector 500 HeLiPR scans filtered (9.08M -> 8.92M -> 8.88M static points)"
 fixes: backward.hpp missing from repo (fetched backward-cpp v1.6); M-detector messages generated before node (missing add_dependencies); stub TBBBuild.cmake/tbb_build(); Ceres 2.1 and Livox-SDK v2.3.0 built from source; GTSAM 4.0.3 from borglab PPA; rviz-free launch copies with required nodes; key-frame thresholds scaled to the subsampling step
 image_size: 4.24 GB
 build_minutes: 8
 work_minutes: 30
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
