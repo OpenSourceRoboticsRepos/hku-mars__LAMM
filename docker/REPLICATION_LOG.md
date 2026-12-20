@@ -127,4 +127,4 @@ In this run the data was in /data/ecervera/replication_scratch/hku-mars__LAMM/da
 ## Maintenance (2026-12-20)
 
 - The GHCR image build (GitHub Actions, osrr-docker.yml) failed at the first `apt-get update`: the base image's ROS apt source, http://snapshots.ros.org/noetic/final/ubuntu, now answers 403 Forbidden. The Dockerfile now removes that source right after `FROM` and uses http://packages.ros.org/ros/ubuntu (focal) with the current ROS signing key (ros/rosdistro `ros.key`). Nothing else changed; the result above is unchanged.
-- CI result: CI_PENDING
+- CI result: GitHub Actions run 50680354664 succeeded; image pushed to ghcr.io/opensourceroboticsrepos/hku-mars__lamm:demo.
